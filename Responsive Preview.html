@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JEAA — Responsive Preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f5f5f5;
+    --dim: #888;
+    --stroke: rgba(255,255,255,0.08);
+    --accent: #0078BF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100%; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--stroke);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .topbar h1 .accent { color: var(--accent); }
+  .topbar .meta { color: var(--dim); font-size: 12px; letter-spacing: 0.04em; }
+  .tabs {
+    display: inline-flex;
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--stroke);
+  }
+  .tabs button {
+    font: inherit;
+    font-size: 12px;
+    color: var(--dim);
+    background: transparent;
+    border: 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 180ms ease;
+    letter-spacing: 0.02em;
+  }
+  .tabs button.active {
+    background: var(--fg);
+    color: #0a0a0a;
+    font-weight: 500;
+  }
+  .tabs button:hover:not(.active) { color: var(--fg); }
+
+  .controls {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .controls input[type="checkbox"] { accent-color: var(--accent); }
+  .controls button.refresh {
+    font: inherit;
+    font-size: 12px;
+    color: var(--dim);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--stroke);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .controls button.refresh:hover { color: var(--fg); background: rgba(255,255,255,0.08); }
+
+  .stage {
+    display: flex;
+    gap: 32px;
+    padding: 32px 32px 64px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: calc(100vh - 70px);
+  }
+
+  .device {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  .device .lbl {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .device .lbl .dim {
+    color: rgba(255,255,255,0.35);
+    margin-left: 6px;
+    font-weight: 400;
+  }
+
+  .frame {
+    position: relative;
+    background: #000;
+    border-radius: 28px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  }
+  .frame.desktop {
+    border-radius: 12px;
+    padding: 0;
+  }
+  .frame.desktop .chrome {
+    height: 28px;
+    background: #111;
+    border-top-left-radius: 11px;
+    border-top-right-radius: 11px;
+    border-bottom: 1px solid var(--stroke);
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    gap: 6px;
+  }
+  .frame.desktop .chrome .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+
+  iframe {
+    border: 0;
+    display: block;
+    background: #000;
+    border-radius: 18px;
+  }
+  .frame.desktop iframe {
+    border-radius: 0 0 11px 11px;
+  }
+
+  /* Sizes */
+  .sz-mobile iframe { width: 375px; height: 812px; }
+  .sz-tablet iframe { width: 820px; height: 1100px; }
+  .sz-desktop iframe { width: 1280px; height: 820px; }
+
+  .sz-mobile { max-width: 395px; }
+  .sz-tablet { max-width: 840px; }
+  .sz-desktop .frame { max-width: 1280px; }
+
+  /* Hidden state for non-active tab */
+  .hidden { display: none !important; }
+
+  /* Scroll lock helper so iframes maintain scroll */
+  .frame iframe { pointer-events: auto; }
+
+  @media (max-width: 1400px) {
+    .sz-tablet iframe { width: 700px; }
+  }
+  @media (max-width: 900px) {
+    .stage { padding: 20px 12px 40px; gap: 20px; }
+    .sz-desktop iframe { width: 100%; max-width: 100vw; }
+    .sz-tablet iframe { width: 100%; max-width: 100vw; height: 800px; }
+    .sz-mobile iframe { width: 340px; height: 720px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>JEAA <span class="accent">/</span> Responsive Preview</h1>
+  <div class="tabs" id="page-tabs">
+    <button class="active" data-page="index.html">Home</button>
+    <button data-page="what-we-offer.html">What We Offer</button>
+    <button data-page="join-jeaa.html">Join JEAA</button>
+  </div>
+  <div class="meta" id="loaded-meta">375 · 820 · 1280 px</div>
+  <div class="controls">
+    <label><input type="checkbox" id="toggle-mobile" checked> Mobile</label>
+    <label><input type="checkbox" id="toggle-tablet" checked> Tablet</label>
+    <label><input type="checkbox" id="toggle-desktop" checked> Desktop</label>
+    <button class="refresh" id="refresh">↻ Refresh all</button>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="device sz-mobile" data-device="mobile">
+    <div class="lbl">Mobile <span class="dim">375 × 812</span></div>
+    <div class="frame"><iframe data-frame="mobile" loading="lazy"></iframe></div>
+  </div>
+  <div class="device sz-tablet" data-device="tablet">
+    <div class="lbl">Tablet <span class="dim">820 × 1100</span></div>
+    <div class="frame"><iframe data-frame="tablet" loading="lazy"></iframe></div>
+  </div>
+  <div class="device sz-desktop" data-device="desktop">
+    <div class="lbl">Desktop <span class="dim">1280 × 820</span></div>
+    <div class="frame desktop">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <iframe data-frame="desktop" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  var STATE = { page: 'index.html' };
+
+  function urlFor(page){
+    return encodeURI(page) + '?v=' + Date.now();
+  }
+  function loadAll(){
+    document.querySelectorAll('iframe[data-frame]').forEach(function(f){
+      f.src = urlFor(STATE.page);
+    });
+  }
+
+  // Tabs
+  document.querySelectorAll('#page-tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#page-tabs button').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      STATE.page = b.dataset.page;
+      loadAll();
+    });
+  });
+
+  // Device toggles
+  [['toggle-mobile','mobile'],['toggle-tablet','tablet'],['toggle-desktop','desktop']].forEach(function(pair){
+    var cb = document.getElementById(pair[0]);
+    cb.addEventListener('change', function(){
+      var device = document.querySelector('[data-device="'+pair[1]+'"]');
+      device.classList.toggle('hidden', !cb.checked);
+    });
+  });
+
+  // Refresh
+  document.getElementById('refresh').addEventListener('click', loadAll);
+
+  // Initial
+  loadAll();
+</script>
+
+</body>
+</html>

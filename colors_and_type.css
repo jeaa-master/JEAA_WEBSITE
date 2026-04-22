@@ -1,0 +1,300 @@
+/* ==========================================================================
+   JEAA Design System — Colors, Type, Spacing, Radii, Shadows
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------------
+     COLOR — Neutrals
+     -------------------------------------------------------------------------- */
+  --jeaa-black: #000000;             /* Hero / immersive section backgrounds */
+  --jeaa-near-black: #1d1d1f;        /* Primary text on light; dark button fills */
+  --jeaa-light-gray: #f5f5f7;        /* Alternate section background — not white */
+  --jeaa-white: #ffffff;             /* Text on dark; button text on CTAs */
+
+  /* COLOR — Interactive (the ONLY chromatic accent) */
+  --jeaa-blue: #0078BF;              /* Primary CTA bg, focus rings */
+  --jeaa-link-blue: #005f99;         /* Inline links on light bg */
+  --jeaa-link-blue-dark-bg: #3399d6; /* Inline links on dark bg */
+
+  /* COLOR — Text opacity tokens (for light bg) */
+  --jeaa-fg-primary:   rgba(0, 0, 0, 1);     /* = #1d1d1f in practice */
+  --jeaa-fg-secondary: rgba(0, 0, 0, 0.8);
+  --jeaa-fg-tertiary:  rgba(0, 0, 0, 0.48);
+
+  /* COLOR — Dark surfaces */
+  --jeaa-dark-surface-1: #272729;
+  --jeaa-dark-surface-2: #262628;
+  --jeaa-dark-surface-3: #28282a;
+  --jeaa-dark-surface-4: #2a2a2d;
+  --jeaa-dark-surface-5: #242426;
+
+  /* COLOR — Button states */
+  --jeaa-btn-active:        #ededf2;
+  --jeaa-btn-default-light: #fafafc;
+  --jeaa-overlay-scrim:     rgba(210, 210, 215, 0.64);
+  --jeaa-white-32:          rgba(255, 255, 255, 0.32);
+
+  /* COLOR — Focus */
+  --sk-focus-color: var(--jeaa-blue);
+  --sk-body-link-color: var(--jeaa-link-blue);
+
+  /* COLOR — Semantic roles */
+  --bg-page-light: var(--jeaa-light-gray);
+  --bg-page-dark:  var(--jeaa-black);
+  --fg-on-light:   var(--jeaa-near-black);
+  --fg-on-dark:    var(--jeaa-white);
+  --accent:        var(--jeaa-blue);
+
+  /* --------------------------------------------------------------------------
+     TYPE — Font stacks
+     -------------------------------------------------------------------------- */
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-text:    "SF Pro Text",    -apple-system, BlinkMacSystemFont, "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* TYPE — Scale (px) */
+  --fs-display-hero: 56px;   /* Product launch headlines */
+  --fs-section:      40px;   /* Feature section titles */
+  --fs-tile:         28px;   /* Product tile headlines */
+  --fs-card:         21px;   /* Card titles / sub-headings */
+  --fs-nav-heading:  34px;   /* Large nav headings */
+  --fs-sub-nav:      24px;   /* Light sub-nav text */
+  --fs-body:         17px;   /* Standard body */
+  --fs-button-lg:    18px;
+  --fs-link:         14px;
+  --fs-caption:      14px;
+  --fs-micro:        12px;
+  --fs-nano:         10px;
+
+  /* --------------------------------------------------------------------------
+     SPACING — 8px base with dense micro-scale
+     -------------------------------------------------------------------------- */
+  --sp-1:  2px;
+  --sp-2:  4px;
+  --sp-3:  5px;
+  --sp-4:  6px;
+  --sp-5:  7px;
+  --sp-6:  8px;    /* Base unit */
+  --sp-7:  9px;
+  --sp-8:  10px;
+  --sp-9:  11px;
+  --sp-10: 14px;
+  --sp-11: 15px;
+  --sp-12: 17px;
+  --sp-13: 20px;
+  --sp-14: 24px;
+  --sp-15: 32px;
+  --sp-16: 48px;
+  --sp-17: 64px;
+  --sp-18: 96px;
+
+  /* --------------------------------------------------------------------------
+     RADII
+     -------------------------------------------------------------------------- */
+  --radius-micro:      5px;    /* Small containers, tags */
+  --radius-standard:   8px;    /* Buttons, cards, images */
+  --radius-comfort:    11px;   /* Search / filter */
+  --radius-large:      12px;   /* Feature panels */
+  --radius-pill:       980px;  /* CTA pills, nav pills */
+  --radius-circle:     50%;    /* Media controls */
+
+  /* --------------------------------------------------------------------------
+     SHADOWS
+     -------------------------------------------------------------------------- */
+  --shadow-none: none;
+  --shadow-card: rgba(0, 0, 0, 0.22) 3px 5px 30px 0px;
+
+  /* --------------------------------------------------------------------------
+     GLASS NAV
+     -------------------------------------------------------------------------- */
+  --glass-nav-bg: rgba(0, 0, 0, 0.8);
+  --glass-nav-filter: saturate(180%) blur(20px);
+
+  /* --------------------------------------------------------------------------
+     LAYOUT
+     -------------------------------------------------------------------------- */
+  --container-max: 980px;
+  --nav-height: 48px;
+}
+
+/* ==========================================================================
+   SEMANTIC / ELEMENT ROLES
+   ========================================================================== */
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  color: var(--fg-on-light);
+  background: var(--bg-page-light);
+  margin: 0;
+}
+
+/* Display hero — 56 / 600 / 1.07 / -0.28px */
+.jeaa-display-hero,
+h1.jeaa-display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-hero);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.28px;
+}
+
+/* Section heading — 40 / 600 / 1.10 */
+h1, .jeaa-h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-section);
+  font-weight: 600;
+  line-height: 1.10;
+  letter-spacing: -0.003em;
+}
+
+/* Tile heading — 28 / 400 / 1.14 / 0.196px */
+h2, .jeaa-h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-tile);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.196px;
+}
+
+/* Card title — 21 / 700 / 1.19 / 0.231px */
+h3, .jeaa-h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-card);
+  font-weight: 700;
+  line-height: 1.19;
+  letter-spacing: 0.231px;
+}
+
+/* Sub-heading — 21 / 400 / 1.19 / 0.231px */
+h4, .jeaa-h4, .jeaa-subheading {
+  font-family: var(--font-display);
+  font-size: var(--fs-card);
+  font-weight: 400;
+  line-height: 1.19;
+  letter-spacing: 0.231px;
+}
+
+/* Nav heading — 34 / 600 / 1.47 / -0.374px */
+.jeaa-nav-heading {
+  font-family: var(--font-text);
+  font-size: var(--fs-nav-heading);
+  font-weight: 600;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+}
+
+/* Sub nav — 24 / 300 / 1.50 */
+.jeaa-sub-nav {
+  font-family: var(--font-text);
+  font-size: var(--fs-sub-nav);
+  font-weight: 300;
+  line-height: 1.50;
+}
+
+/* Body — 17 / 400 / 1.47 / -0.374px */
+p, .jeaa-body {
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+}
+
+/* Body emphasis — 17 / 600 / 1.24 / -0.374px */
+.jeaa-body-emphasis, strong.jeaa {
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.374px;
+}
+
+/* Button large — 18 / 300 / 1.00 */
+.jeaa-button-lg {
+  font-family: var(--font-text);
+  font-size: var(--fs-button-lg);
+  font-weight: 300;
+  line-height: 1.00;
+}
+
+/* Button — 17 / 400 / 2.41 */
+.jeaa-button {
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 2.41;
+}
+
+/* Link — 14 / 400 / 1.43 / -0.224px */
+a, .jeaa-link {
+  font-family: var(--font-text);
+  font-size: var(--fs-link);
+  font-weight: 400;
+  line-height: 1.43;
+  letter-spacing: -0.224px;
+  color: var(--jeaa-link-blue);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Caption — 14 / 400 / 1.29 / -0.224px */
+.jeaa-caption {
+  font-family: var(--font-text);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.224px;
+}
+
+/* Caption bold — 14 / 600 / 1.29 */
+.jeaa-caption-bold {
+  font-family: var(--font-text);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1.29;
+  letter-spacing: -0.224px;
+}
+
+/* Micro — 12 / 400 / 1.33 / -0.12px */
+.jeaa-micro, small {
+  font-family: var(--font-text);
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.12px;
+}
+
+/* Micro bold — 12 / 600 */
+.jeaa-micro-bold {
+  font-family: var(--font-text);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  line-height: 1.33;
+  letter-spacing: -0.12px;
+}
+
+/* Nano — 10 / 400 / 1.47 / -0.08px */
+.jeaa-nano {
+  font-family: var(--font-text);
+  font-size: var(--fs-nano);
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.08px;
+}
+
+/* Dark section override */
+.jeaa-section-dark {
+  background: var(--bg-page-dark);
+  color: var(--fg-on-dark);
+}
+.jeaa-section-dark a { color: var(--jeaa-link-blue-dark-bg); }
+
+.jeaa-section-light {
+  background: var(--bg-page-light);
+  color: var(--fg-on-light);
+}

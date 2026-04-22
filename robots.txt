@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /debug/
+Disallow: /uploads/
+Disallow: /preview/
+
+# AI Crawler optimization
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-bot
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://jeaa.it/sitemap.xml

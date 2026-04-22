@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" fill="none">
+  
+  <path d="M54 12 h14 v54 c0 13 -8 22 -22 22 -10 0 -17 -4 -22 -11 l10 -9 c3 4 7 6 12 6 5 0 8 -3 8 -9 V12z" fill="#C9354F"></path>
+  
+  <rect x="82" y="12" width="14" height="76" fill="#C9354F"></rect>
+  
+  <rect x="100" y="12" width="40" height="14" fill="#7A7F87"></rect>
+  <rect x="100" y="43" width="32" height="14" fill="#7A7F87"></rect>
+  <rect x="100" y="74" width="40" height="14" fill="#7A7F87"></rect>
+  
+  <text x="100" y="117" text-anchor="middle" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="600" font-size="14" fill="#C9354F" letter-spacing="0">Junior-Entreprises</text>
+</svg>
