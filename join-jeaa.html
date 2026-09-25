@@ -228,7 +228,10 @@ em { font-family: var(--serif); font-style: italic; color: var(--jeaa-blue-lt); 
 
 /* Deadline pill */
 .deadline {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  column-gap: 10px; row-gap: 3px;
+  max-width: 100%;
   padding: 10px 16px;
   border: 1px solid var(--stroke-2);
   border-radius: 999px;
@@ -239,6 +242,8 @@ em { font-family: var(--serif); font-style: italic; color: var(--jeaa-blue-lt); 
 }
 .deadline .pulse {
   position: relative;
+  grid-row: 1 / span 2;
+  align-self: center;
   width: 8px; height: 8px; border-radius: 50%;
   background: #3AB4FF;
 }
@@ -252,7 +257,7 @@ em { font-family: var(--serif); font-style: italic; color: var(--jeaa-blue-lt); 
   100% { transform: scale(2); opacity: 0; }
 }
 .deadline strong { font-weight: 600; color: #fff; }
-.deadline span.muted { color: var(--fg-64); }
+.deadline span.muted { grid-column: 2; color: var(--fg-64); }
 
 /* Hero visual */
 .hero-visual {
@@ -786,8 +791,8 @@ nav.top .lang-switch .lang-opt.is-active {
     <div class="wrap-left">
       <div class="deadline" data-deadline-pill>
         <span class="pulse"></span>
-        <strong data-deadline-main>Applications open</strong>
-        <span class="muted" data-deadline-sub>· recruitment 2026</span>
+        <strong data-deadline-main>Deadline · 18 October 2026</strong>
+        <span class="muted" data-deadline-sub>· 23:59 (Rome time)</span>
       </div>
       <div class="eyebrow"><span class="dot"></span> JOIN JEAA · RECRUITMENT 2026</div>
       <h1>Your first <em>real</em> team.</h1>
@@ -908,10 +913,10 @@ nav.top .lang-switch .lang-opt.is-active {
           </div>
 
           <div class="datecard">
-            <div class="label">Join JEAA</div>
-            <div class="big">Open</div>
-            <div class="month">Recruitment 2026</div>
-            <div class="time">Applications are open to students from every faculty.</div>
+            <div class="label">Application deadline</div>
+            <div class="big">18</div>
+            <div class="month">October 2026</div>
+            <div class="time"><time datetime="2026-10-18T23:59:00+02:00">23:59 (Rome time)</time></div>
           </div>
         </div>
       </div>
@@ -966,15 +971,15 @@ nav.top .lang-switch .lang-opt.is-active {
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Set to false when applications close again.
-  // Keep applyClosedState below so the closed page remains ready to reuse.
-  const APPLICATIONS_OPEN = true;
+  // End of 18 October in Rome. The Google Form has its own closing settings.
+  const APPLICATIONS_CLOSE_AT = Date.parse('2026-10-19T00:00:00+02:00');
 
   (function(){
     // ---------- CLOSED STATE ----------
     // When applications close, swap copy + CTAs to direct people to email.
     function applyClosedState(){
-      if (APPLICATIONS_OPEN) return false;
+      if (Date.now() < APPLICATIONS_CLOSE_AT) return false;
+      if (document.documentElement.classList.contains('apps-closed')) return true;
       document.documentElement.classList.add('apps-closed');
 
       // Hero deadline pill
@@ -1038,6 +1043,8 @@ nav.top .lang-switch .lang-opt.is-active {
       return true;
     }
     applyClosedState();
+    const remaining = APPLICATIONS_CLOSE_AT - Date.now();
+    if (remaining > 0) window.setTimeout(applyClosedState, remaining);
   })();
 </script>
 
