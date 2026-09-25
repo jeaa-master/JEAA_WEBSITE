@@ -594,6 +594,29 @@ em { font-family: var(--serif); font-style: italic; color: var(--jeaa-blue-lt); 
   color: var(--fg-48); margin-top: 4px;
 }
 
+.hv-state { position: absolute; inset: 0; }
+.hv-open {
+  position: absolute;
+  inset: 28px 28px 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 32px;
+}
+.hv-open-eyebrow {
+  font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--jeaa-blue-lt); font-weight: 600;
+}
+.hv-open-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(32px, 4.2vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
 /* FOOTER */
 footer {
   color: var(--fg-64);
@@ -636,6 +659,9 @@ footer .bottom {
   .traits { grid-template-columns: 1fr; }
   footer .inner { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(44px, 12vw, 72px); }
+  .hv-open { inset: 28px 14px 140px; padding: 18px; }
+  .hero-visual .stamp { left: 24px; top: 24px; font-size: 11px; letter-spacing: 0.18em; }
+  .hero-visual .tag { right: 24px; top: 58px; }
 }
 
 /* Intersection reveal */
@@ -645,6 +671,7 @@ footer .bottom {
 /* ============ CLOSED STATE ============ */
 .apps-closed .deadline .pulse { background: #ff8b5e; }
 .apps-closed .deadline .pulse::before { border-color: rgba(255,139,94,0.35); }
+.apps-closed .hero-visual .quote { display: none; }
 
 .hv-closed {
   position: absolute;
@@ -686,6 +713,9 @@ footer .bottom {
 
 .datecard.is-closed .big { color: #ff8b5e; }
 .datecard.is-closed .big em { color: rgba(255,139,94,0.6); }
+@media (max-width: 640px) {
+  .hv-closed { inset: 14px; padding: 18px; gap: 10px; }
+}
 
 /* ======================== LANGUAGE SWITCH ======================== */
 nav.top .lang-switch {
@@ -757,7 +787,7 @@ nav.top .lang-switch .lang-opt.is-active {
       <div class="deadline" data-deadline-pill>
         <span class="pulse"></span>
         <strong data-deadline-main>Applications open</strong>
-        <span class="muted" data-deadline-sub>· deadline May 3, 23:59</span>
+        <span class="muted" data-deadline-sub>· recruitment 2026</span>
       </div>
       <div class="eyebrow"><span class="dot"></span> JOIN JEAA · RECRUITMENT 2026</div>
       <h1>Your first <em>real</em> team.</h1>
@@ -765,7 +795,7 @@ nav.top .lang-switch .lang-opt.is-active {
         JEAA isn't an internship, a club, or another line on a CV. It's thirty-two students from every faculty of unibz, building a consulting firm together — and building each other along the way.
       </p>
       <div class="cta-row">
-        <a href="#apply" class="btn-pill primary" data-apply-btn>Apply now <span class="arrow">→</span></a>
+        <a href="https://forms.gle/qJZ5V4SXs6ocSnqU6" target="_blank" rel="noopener" class="btn-pill primary" data-apply-btn>Apply now <span class="arrow">→</span></a>
         <a href="#why" class="btn-pill ghost">Why join</a>
       </div>
     </div>
@@ -774,102 +804,16 @@ nav.top .lang-switch .lang-opt.is-active {
       <div class="grain"></div>
       <div class="stamp"><span class="dot"></span> RECRUITMENT · 2026</div>
       <div class="tag">All faculties welcome</div>
-      <div class="hv-countdown" aria-label="Time left to apply" data-cd-wrap>
-        <div class="hv-cd-label" data-cd-label>Applications close in</div>
-        <div class="hv-cd-grid" data-cd-grid>
-          <div class="hv-cd-unit"><span class="hv-cd-n" data-cd="days">—</span><span class="hv-cd-u">days</span></div>
-          <div class="hv-cd-unit"><span class="hv-cd-n" data-cd="hours">—</span><span class="hv-cd-u">hours</span></div>
-          <div class="hv-cd-unit"><span class="hv-cd-n" data-cd="mins">—</span><span class="hv-cd-u">min</span></div>
-          <div class="hv-cd-unit"><span class="hv-cd-n" data-cd="secs">—</span><span class="hv-cd-u">sec</span></div>
+      <div class="hv-state" data-cd-wrap>
+        <div class="hv-open">
+          <div class="hv-open-eyebrow">APPLICATIONS OPEN</div>
+          <div class="hv-open-title">Find your place at JEAA.</div>
         </div>
-        <div class="hv-cd-foot">Deadline · May 3, 23:59</div>
       </div>
       <div class="quote">
         &ldquo;I joined to build something. I stayed for the <em>people</em> who built with me.&rdquo;
         <span class="by">— JEAA Member, III year</span>
       </div>
-      <style>
-        .hv-countdown {
-          position: absolute;
-          left: clamp(24px, 4vw, 48px);
-          right: clamp(24px, 4vw, 48px);
-          top: 50%;
-          transform: translateY(-50%);
-          text-align: center;
-          color: #fff;
-          pointer-events: none;
-        }
-        .hv-cd-label {
-          font-family: var(--sans);
-          font-size: 11px;
-          letter-spacing: 0.28em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.55);
-          margin-bottom: 18px;
-        }
-        .hv-cd-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: clamp(8px, 1.4vw, 18px);
-        }
-        .hv-cd-unit {
-          display: flex; flex-direction: column; align-items: center; gap: 6px;
-          padding: clamp(14px, 1.8vw, 22px) 6px;
-          border: 1px solid rgba(255,255,255,0.1);
-          border-radius: 14px;
-          background: rgba(0,0,0,0.35);
-          backdrop-filter: blur(6px);
-        }
-        .hv-cd-n {
-          font-family: var(--display);
-          font-weight: 400;
-          font-size: clamp(28px, 3.6vw, 46px);
-          line-height: 1;
-          letter-spacing: -0.02em;
-          color: #fff;
-          font-variant-numeric: tabular-nums;
-        }
-        .hv-cd-u {
-          font-family: var(--sans);
-          font-size: 10.5px;
-          letter-spacing: 0.24em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.6);
-        }
-        .hv-cd-foot {
-          margin-top: 16px;
-          font-family: var(--sans);
-          font-size: 11.5px;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: var(--jeaa-blue-lt, #3399d6);
-        }
-      </style>
-      <script>
-        (function(){
-          const target = new Date('2026-05-03T23:59:00+02:00').getTime();
-          const els = {
-            days: document.querySelector('.hv-countdown [data-cd="days"]'),
-            hours: document.querySelector('.hv-countdown [data-cd="hours"]'),
-            mins: document.querySelector('.hv-countdown [data-cd="mins"]'),
-            secs: document.querySelector('.hv-countdown [data-cd="secs"]'),
-          };
-          function pad(n){ return String(n).padStart(2,'0'); }
-          function tick(){
-            const now = Date.now();
-            let d = Math.max(0, target - now);
-            const days = Math.floor(d / 86400000); d -= days*86400000;
-            const hours = Math.floor(d / 3600000); d -= hours*3600000;
-            const mins = Math.floor(d / 60000); d -= mins*60000;
-            const secs = Math.floor(d / 1000);
-            if (els.days) els.days.textContent = pad(days);
-            if (els.hours) els.hours.textContent = pad(hours);
-            if (els.mins) els.mins.textContent = pad(mins);
-            if (els.secs) els.secs.textContent = pad(secs);
-          }
-          tick(); setInterval(tick, 1000);
-        })();
-      </script>
     </div>
   </section>
 
@@ -958,21 +902,16 @@ nav.top .lang-switch .lang-opt.is-active {
               The application is a short form — a bit about you, why you want to join, and what you'd bring to the table. No cover letter, no GPA. Just you, in your own words.
             </p>
             <div class="cta-row" data-apply-ctarow>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSctRQTUPE57Av8NJtpO_u0sczTXoNCvYHwU72YK1guNfiBKvA/viewform" target="_blank" rel="noopener" class="btn-pill primary" data-apply-main>Open application form <span class="arrow">→</span></a>
+              <a href="https://forms.gle/qJZ5V4SXs6ocSnqU6" target="_blank" rel="noopener" class="btn-pill primary" data-apply-main>Open application form <span class="arrow">→</span></a>
               <a href="mailto:info@jeaa.it" class="btn-pill ghost">Ask a question</a>
             </div>
           </div>
 
           <div class="datecard">
-            <div class="label">Applications close</div>
-            <div class="big">03<em>rd</em></div>
-            <div class="month">May · 2026</div>
-            <div class="time">Friday, 23:59 CET</div>
-            <div class="countdown" id="cd">
-              <div class="cd"><div class="v" data-d>--</div><div class="u">Days</div></div>
-              <div class="cd"><div class="v" data-h>--</div><div class="u">Hours</div></div>
-              <div class="cd"><div class="v" data-m>--</div><div class="u">Minutes</div></div>
-            </div>
+            <div class="label">Join JEAA</div>
+            <div class="big">Open</div>
+            <div class="month">Recruitment 2026</div>
+            <div class="time">Applications are open to students from every faculty.</div>
           </div>
         </div>
       </div>
@@ -1027,41 +966,29 @@ nav.top .lang-switch .lang-opt.is-active {
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Countdown to May 3, 2026 23:59 CET
-  (function(){
-    const deadline = new Date('2026-05-03T23:59:00+02:00').getTime();
-    const $d = document.querySelector('[data-d]');
-    const $h = document.querySelector('[data-h]');
-    const $m = document.querySelector('[data-m]');
-    function tick(){
-      const now = Date.now();
-      let diff = Math.max(0, deadline - now);
-      const d = Math.floor(diff / 86400000); diff -= d*86400000;
-      const h = Math.floor(diff / 3600000);  diff -= h*3600000;
-      const m = Math.floor(diff / 60000);
-      $d.textContent = String(d).padStart(2,'0');
-      $h.textContent = String(h).padStart(2,'0');
-      $m.textContent = String(m).padStart(2,'0');
-    }
-    tick();
-    setInterval(tick, 60000);
+  // Set to false when applications close again.
+  // Keep applyClosedState below so the closed page remains ready to reuse.
+  const APPLICATIONS_OPEN = true;
 
+  (function(){
     // ---------- CLOSED STATE ----------
-    // When the deadline passes, swap copy + CTAs to direct people to email.
+    // When applications close, swap copy + CTAs to direct people to email.
     function applyClosedState(){
-      if (Date.now() < deadline) return false;
+      if (APPLICATIONS_OPEN) return false;
       document.documentElement.classList.add('apps-closed');
 
       // Hero deadline pill
       const pillMain = document.querySelector('[data-deadline-main]');
       const pillSub  = document.querySelector('[data-deadline-sub]');
       if (pillMain) pillMain.textContent = 'Applications closed';
-      if (pillSub)  pillSub.textContent  = '· next window opens soon';
+      if (pillSub)  pillSub.textContent  = '· next window to be announced';
 
       // Hero primary CTA: "Apply now" -> "Get in touch"
       const heroBtn = document.querySelector('[data-apply-btn]');
       if (heroBtn) {
         heroBtn.setAttribute('href', 'mailto:info@jeaa.it?subject=Interested%20in%20JEAA');
+        heroBtn.removeAttribute('target');
+        heroBtn.removeAttribute('rel');
         heroBtn.innerHTML = 'Get in touch <span class="arrow">→</span>';
       }
 
@@ -1072,14 +999,11 @@ nav.top .lang-switch .lang-opt.is-active {
           <div class="hv-closed">
             <div class="hv-closed-eyebrow"><span class="dot"></span> APPLICATIONS CLOSED</div>
             <div class="hv-closed-title">Missed the window?</div>
-            <p class="hv-closed-copy">
-              If you feel strongly about joining JEAA, write to us directly.
-              We read every message and reply personally.
-            </p>
+            <p class="hv-closed-copy">If you feel strongly about joining JEAA, write to us directly. We read every message and reply personally.</p>
             <a class="btn-pill primary" href="mailto:info@jeaa.it?subject=Interested%20in%20JEAA">
               Email info@jeaa.it <span class="arrow">→</span>
             </a>
-            <div class="hv-closed-foot">Next recruitment · Autumn 2026</div>
+            <div class="hv-closed-foot">Next recruitment · to be announced</div>
           </div>`;
       }
 
@@ -1088,7 +1012,7 @@ nav.top .lang-switch .lang-opt.is-active {
       const desc  = document.querySelector('[data-apply-desc]');
       const row   = document.querySelector('[data-apply-ctarow]');
       if (title) title.innerHTML = 'Applications are<br><em>closed.</em>';
-      if (desc)  desc.textContent = 'The form closed on May 3, 23:59. If you still feel strongly about joining JEAA — tell us. A short, honest email can still open a door.';
+      if (desc)  desc.textContent = 'The application form is currently closed. If you would still like to join JEAA, write to us directly.';
       if (row) {
         row.innerHTML = `
           <a href="mailto:info@jeaa.it?subject=Interested%20in%20JEAA&body=Hi%20JEAA%20team%2C%0A%0AI%20know%20applications%20are%20closed%2C%20but..." class="btn-pill primary">
@@ -1101,15 +1025,19 @@ nav.top .lang-switch .lang-opt.is-active {
       const dateCard = document.querySelector('.datecard');
       if (dateCard) {
         const lbl = dateCard.querySelector('.label');
-        if (lbl) lbl.textContent = 'Applications closed on';
+        const big = dateCard.querySelector('.big');
+        const month = dateCard.querySelector('.month');
+        const time = dateCard.querySelector('.time');
+        if (lbl) lbl.textContent = 'Applications closed';
+        if (big) big.textContent = 'Closed';
+        if (month) month.textContent = 'Recruitment 2026';
+        if (time) time.textContent = 'Write to us if you would still like to join.';
         dateCard.classList.add('is-closed');
       }
 
       return true;
     }
     applyClosedState();
-    // Check again every minute in case the page is left open across the deadline
-    setInterval(applyClosedState, 60000);
   })();
 </script>
 
