@@ -785,6 +785,9 @@ html.svc-lock{overflow:hidden}
   .svc-tab{white-space:nowrap}
   .svc-list{grid-template-columns:1fr}
 }
+/* lascia libera la fascia di alberi in fondo al pannello (.svc-panel::after): le card non ci finiscono sopra e fit() riduce in scala l'area nello spazio restante.
+   Gli alberi partono a 72/240 dal fondo dello sfondo, scalato in "cover": max(larghezza*72/1040, altezza*0.3). Il % del padding si riferisce alla larghezza del pannello. */
+.svc-mbody{padding-bottom:calc(max(6.93%,clamp(42px,7.2vw,69px)) + 16px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
