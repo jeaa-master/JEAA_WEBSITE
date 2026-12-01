@@ -744,10 +744,10 @@ footer{background:var(--bg);color:rgba(255,255,255,.82);padding:0 0 36px;positio
 .svc-panel{height:calc(100vh - 48px);height:calc(100dvh - 48px)}
 /* una sola area visibile per volta: niente scroll, si cambia area a blocchi (swipe, rotella, frecce, pallini) */
 .svc-area{transform-origin:0 0}
-.svc-area.go-next{animation:svcPgNext .55s var(--ease) both}
-.svc-area.go-prev{animation:svcPgPrev .55s var(--ease) both}
-@keyframes svcPgNext{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
-@keyframes svcPgPrev{from{opacity:0;translate:0 -60px}to{opacity:1;translate:0 0}}
+.svc-area.go-next{animation:svcPgNext .32s var(--ease) both}
+.svc-area.go-prev{animation:svcPgPrev .32s var(--ease) both}
+@keyframes svcPgNext{from{opacity:0;translate:0 36px}to{opacity:1;translate:0 0}}
+@keyframes svcPgPrev{from{opacity:0;translate:0 -36px}to{opacity:1;translate:0 0}}
 .svc-dots{position:absolute;right:12px;top:50%;z-index:2;display:none;flex-direction:column;gap:10px;transform:translateY(-50%)}
 .svc-panel.paged .svc-dots{display:flex}
 .svc-dot{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--blue);background:rgba(255,255,255,.8);cursor:pointer;transition:transform .3s var(--ease),background .3s,height .3s}
@@ -1250,12 +1250,18 @@ window.addEventListener('load',drawTrail);window.addEventListener('resize',drawT
   var mode='all',cur=0,lock=false,lockT=null;
   function areas(){return m.querySelectorAll('.svc-area');}
   function fit(sec){ /* riduce in scala l'area solo se non entra nel pannello: mai scroll */
-    sec.style.transform='';sec.style.width='';
     var cs=getComputedStyle(mbody),avail=mbody.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-    if(avail<=0||sec.offsetHeight<=avail)return;
-    var z=1;
-    do{z-=.02;sec.style.width=(100/z).toFixed(3)+'%';}while(sec.offsetHeight*z>avail&&z>.5);
-    sec.style.transform='scale('+z.toFixed(3)+')';
+    /* stessa area, stesse dimensioni e stessa lingua: riusa la scala gia' calcolata senza rifare il layout */
+    var key=avail+'x'+mbody.clientWidth+document.documentElement.lang;
+    if(sec._fitKey===key){sec.style.width=sec._fitW;sec.style.transform=sec._fitT;return;}
+    sec.style.transform='';sec.style.width='';
+    if(avail>0&&sec.offsetHeight>avail){
+      /* ricerca binaria della scala piu' grande che entra: ~7 layout invece di fino a 25 */
+      var lo=.5,hi=1;
+      for(var k=0;k<7;k++){var z=(lo+hi)/2;sec.style.width=(100/z).toFixed(3)+'%';if(sec.offsetHeight*z>avail)hi=z;else lo=z;}
+      sec.style.width=(100/lo).toFixed(3)+'%';sec.style.transform='scale('+lo.toFixed(3)+')';
+    }
+    sec._fitKey=key;sec._fitW=sec.style.width;sec._fitT=sec.style.transform;
   }
   function show(i,dir){
     var list=areas();if(!list.length)return;cur=Math.max(0,Math.min(list.length-1,i));
@@ -1266,7 +1272,7 @@ window.addEventListener('load',drawTrail);window.addEventListener('resize',drawT
   }
   function step(dir){
     if(mode!=='all'||lock)return;var n=cur+dir;if(n<0||n>=areas().length)return;
-    lock=true;clearTimeout(lockT);lockT=setTimeout(function(){lock=false;},650);show(n,dir);
+    lock=true;clearTimeout(lockT);lockT=setTimeout(function(){lock=false;},340);show(n,dir);
   }
   function filter(id){
     mode=id;
@@ -1275,11 +1281,15 @@ window.addEventListener('load',drawTrail);window.addEventListener('resize',drawT
     var list=areas(),idx=0;[].forEach.call(list,function(sec,k){if(sec.dataset.area===id)idx=k;});
     show(id==='all'?0:idx,0);
   }
-  /* rotella / trackpad: un gesto = un'area (l'inerzia del trackpad viene assorbita finché il gesto non si ferma) */
-  var wheelIdle=null,wheelUsed=false;
+  /* rotella / trackpad: un gesto = un'area. L'inerzia del trackpad (eventi con delta che cala) viene ignorata,
+     ma un nuovo swipe si riconosce subito: dopo una pausa di 120ms oppure quando il delta torna a crescere,
+     senza aspettare che l'inerzia del gesto precedente sia finita. */
+  var wheelUsed=false,wheelLast=0,wheelPrev=0;
   mbody.addEventListener('wheel',function(e){e.preventDefault();
-    clearTimeout(wheelIdle);wheelIdle=setTimeout(function(){wheelUsed=false;},180);
-    if(wheelUsed||Math.abs(e.deltaY)<8)return;wheelUsed=true;step(e.deltaY>0?1:-1);},{passive:false});
+    var a=Math.abs(e.deltaY),t=e.timeStamp||Date.now(),gap=t-wheelLast,rising=a>wheelPrev*1.6&&a>=12;
+    wheelLast=t;wheelPrev=a;
+    if(gap>120||rising)wheelUsed=false;
+    if(wheelUsed||a<8||lock)return;wheelUsed=true;step(e.deltaY>0?1:-1);},{passive:false});
   /* swipe su touch */
   var ty=null,tx=null;
   mbody.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
@@ -1289,7 +1299,8 @@ window.addEventListener('load',drawTrail);window.addEventListener('resize',drawT
   function refit(){if(!m.hidden){var sec=areas()[cur];if(sec)fit(sec);}}
   window.addEventListener('resize',refit);
   panel.addEventListener('animationend',function(e){if(e.target===panel)refit();});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+  /* i font cambiano l'altezza del testo: scala calcolata prima del loro caricamento non piu' valida */
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){[].forEach.call(areas(),function(s){s._fitKey=null;});refit();});
   function open(area,svc){
     opener=document.activeElement;
     m.hidden=false;document.documentElement.classList.add('svc-lock');filter(area||'all');
