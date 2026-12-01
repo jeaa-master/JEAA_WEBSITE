@@ -1281,15 +1281,22 @@ window.addEventListener('load',drawTrail);window.addEventListener('resize',drawT
     var list=areas(),idx=0;[].forEach.call(list,function(sec,k){if(sec.dataset.area===id)idx=k;});
     show(id==='all'?0:idx,0);
   }
-  /* rotella / trackpad: un gesto = un'area. L'inerzia del trackpad (eventi con delta che cala) viene ignorata,
-     ma un nuovo swipe si riconosce subito: dopo una pausa di 120ms oppure quando il delta torna a crescere,
-     senza aspettare che l'inerzia del gesto precedente sia finita. */
-  var wheelUsed=false,wheelLast=0,wheelPrev=0;
+  /* rotella / trackpad: un gesto = un'area. Dopo un passo, tutto il resto del gesto (accelerazione del flick e inerzia)
+     viene ignorato. Un nuovo swipe si riconosce senza aspettare la fine dell'inerzia:
+     - dopo una pausa (il dito che tocca il trackpad ferma l'inerzia), se il delta riparte piu' basso di prima o la pausa e' lunga;
+     - oppure se, dopo che l'inerzia e' scesa sotto il 30% del picco, il delta torna a salire di 3 volte. */
+  var wUsed=false,wLast=-1e9,wPrev=0,wPeak=0,wLow=0,wDecayed=false;
+  function wReset(a){wUsed=false;wPeak=a;wLow=a;wDecayed=false;}
   mbody.addEventListener('wheel',function(e){e.preventDefault();
-    var a=Math.abs(e.deltaY),t=e.timeStamp||Date.now(),gap=t-wheelLast,rising=a>wheelPrev*1.6&&a>=12;
-    wheelLast=t;wheelPrev=a;
-    if(gap>120||rising)wheelUsed=false;
-    if(wheelUsed||a<8||lock)return;wheelUsed=true;step(e.deltaY>0?1:-1);},{passive:false});
+    var a=Math.abs(e.deltaY),t=e.timeStamp||Date.now(),gap=t-wLast,prev=wPrev;wLast=t;wPrev=a;
+    /* una pausa a meta' inerzia (pagina rallentata) non conta: l'inerzia riprende con un delta simile al precedente */
+    if(gap>250||(gap>120&&a<prev*.6))wReset(a);
+    else{
+      if(a>wPeak)wPeak=a;
+      if(wUsed){if(a<wLow)wLow=a;if(a<wPeak*.3)wDecayed=true;if(wDecayed&&a>=15&&a>wLow*3)wReset(a);}
+    }
+    if(wUsed||a<8||lock)return;
+    wUsed=true;wPeak=a;wLow=a;wDecayed=false;step(e.deltaY>0?1:-1);},{passive:false});
   /* swipe su touch */
   var ty=null,tx=null;
   mbody.addEventListener('touchstart',function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX;},{passive:true});
