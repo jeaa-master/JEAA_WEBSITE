@@ -1,0 +1,33 @@
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 0;transition:padding .4s}
+nav.solid{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav.solid .wrap{padding:13px 0}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;transition:color .4s}
+.logo svg{height:40px;width:auto;fill:currentColor}
+.logo .logo-h{height:30px}
+.logo span{font-family:var(--head);font-weight:700;font-size:1.05rem}
+nav.solid .logo{color:var(--blue)}
+.menu{display:flex;gap:34px;align-items:center}
+.menu a:not(.btn){font-weight:500;font-size:.95rem;color:rgba(255,255,255,.92);position:relative;transition:color .4s}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--orange);transition:width .35s var(--ease)}
+.menu a:not(.btn):hover::after{width:100%}
+nav.solid .menu a:not(.btn){color:var(--ink)}
+.menu .btn{padding:10px 20px;font-size:.9rem}
+nav:not(.solid) .menu .btn{background:#fff;color:var(--blue-dark)}
+.nr{display:flex;align-items:center;gap:26px}
+.lang{position:relative;display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);transition:background .4s,border-color .4s}
+.lang button{position:relative;z-index:1;width:40px;height:32px;border:0;background:none;cursor:pointer;font-family:var(--head);font-size:.8rem;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.8);border-radius:999px;transition:color .35s}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed="true"]{color:var(--blue-dark)}
+.lang-pill{position:absolute;top:4px;left:0;width:40px;height:32px;border-radius:999px;background:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:transform .45s var(--ease),background .4s}
+nav.solid .lang{background:var(--blue-pale);border-color:var(--line)}
+nav.solid .lang button{color:var(--ink-soft)}nav.solid .lang button:hover{color:var(--blue)}
+nav.solid .lang button[aria-pressed="true"]{color:#fff}
+nav.solid .lang-pill{background:var(--blue)}
+body.swap main,body.swap header .hero-inner{transition:none}
+.i18n-fade{animation:i18nf .45s var(--ease)}
+@keyframes i18nf{from{opacity:.25;filter:blur(3px)}to{opacity:1;filter:none}}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:none;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.burger i{width:18px;height:2px;background:#fff;display:block}
+nav.solid .burger{border-color:var(--line)}nav.solid .burger i{background:var(--blue)}

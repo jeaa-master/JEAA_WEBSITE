@@ -1,0 +1,17 @@
+/* JE ITALY */
+.net{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.npanel{position:relative;border-radius:28px;padding:30px;background:linear-gradient(155deg,var(--blue-deep) 0%,#0B4F84 55%,var(--blue) 100%);color:#fff;overflow:hidden;box-shadow:0 40px 80px -40px rgba(8,60,99,.75)}
+.npanel .kr{fill:rgba(255,255,255,.06);height:70px}
+.nhead{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14)}
+.nhead strong{font-family:var(--head);font-size:1.15rem;font-weight:600;display:block}
+.nhead small{font-size:.82rem;color:rgba(255,255,255,.7)}
+.nhead .since{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(127,209,255,.15);color:var(--ice);white-space:nowrap}
+.netstats{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.netstats>div{padding:24px 6px 22px;display:flex;gap:14px;align-items:flex-start}
+.netstats>div:nth-child(odd){padding-right:20px;border-right:1px solid rgba(255,255,255,.14)}
+.netstats>div:nth-child(even){padding-left:22px}
+.netstats>div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.14)}
+.netstats .ni{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.1);color:var(--ice)}
+.netstats .ni svg{width:20px;height:20px}
+.netstats b{font-family:var(--head);font-size:clamp(1.8rem,2.6vw,2.3rem);font-weight:700;display:block;line-height:1;letter-spacing:-.02em}
+.netstats span{font-size:.85rem;color:rgba(255,255,255,.72);display:block;margin-top:6px}

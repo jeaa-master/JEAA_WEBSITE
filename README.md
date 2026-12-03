@@ -24,6 +24,26 @@ Il sito è statico: apri `index.html` nel browser. Nessun build step.
 ## Struttura
 
 ```
-index.html   pagina principale
-assets/      immagini e loghi dei partner
+index.html                  solo markup (HTML + SVG della scena)
+css/
+  base/                     font, variabili, reset, bottoni, utility
+  layout/                   nav, footer, responsive (media query)
+  sections/                 uno stile per sezione (hero, what, services, ...)
+  theme/bands.css           colori delle bande e override per sezioni scure
+  components/               pop-up catalogo servizi
+js/
+  boot.js                   prepara l'intro (caricato subito dopo <body>)
+  core.js                   namespace JEAA + helper ($, $$, esc)
+  data/                     contenuti: catalogo servizi, traduzioni it/de/en
+  hero/                     neve e sciatori della scena iniziale
+  sections/                 servizi, catalogo, team, partner, orari
+  scroll.js, reveal.js, i18n.js, effects.js
+assets/
+  fonts/                    font self-hosted
+  images/logos/             loghi (unibz, JE, partner)
 ```
+
+Note:
+- L'ordine dei `<link>` CSS in `index.html` conta: alcune regole sovrascrivono le precedenti. Non riordinarli.
+- Ogni file JS è un modulo `(function(){ ... })();`. Quello che serve a più file passa da `window.JEAA`.
+- Per aggiungere un servizio: `js/data/services-data.js`. Per una traduzione: `js/data/i18n-data.js`.
