@@ -41,7 +41,7 @@
 .tflag:hover .tf-card{animation-duration:.9s}
 .tflag:last-of-type .tf-card{left:auto;right:2px;transform-origin:100% 50%;border-radius:16px 4px 4px 16px;padding:12px 18px 12px 20px}
 .tflag:last-of-type .tf-card::before{left:auto;right:0;border-radius:0 4px 4px 0}
-.live{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
+.live{display:inline-flex;align-items:center;gap:9px;font-family:var(--head-flat);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
 .live i{width:8px;height:8px;border-radius:50%;background:#5BE38B;box-shadow:0 0 0 0 rgba(91,227,139,.6);animation:livep 2s infinite}
 @keyframes livep{70%{box-shadow:0 0 0 8px rgba(91,227,139,0)}100%{box-shadow:0 0 0 0 rgba(91,227,139,0)}}
 .tgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:64px;position:relative;align-items:stretch}
@@ -52,7 +52,7 @@
 .pass.rv.in{transform:none;animation:hang 1.6s var(--ease) backwards}
 .pass.d2{animation-delay:.1s}.pass.d3{animation-delay:.2s}.pass.d4{animation-delay:.3s}
 @keyframes hang{0%{transform:rotate(calc(var(--r,0deg)*3))}35%{transform:rotate(calc(var(--r,0deg)*-1.4))}65%{transform:rotate(calc(var(--r,0deg)*.6))}100%{transform:none}}
-.pass-top{position:relative;padding:20px 18px 32px;background:linear-gradient(135deg,var(--c1,#1578BE),var(--c2,#0E5A91));color:#fff;display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--head);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pass-top{position:relative;padding:20px 18px 32px;background:linear-gradient(135deg,var(--c1,#1578BE),var(--c2,#0E5A91));color:#fff;display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--head-flat);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .pass-top svg.jm{height:22px;width:auto;fill:#fff}
 .pass-top .yr{opacity:.85}
 .pass-top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:24px;background:#fff;clip-path:polygon(0 100%,0 60%,12% 20%,24% 55%,40% 0,55% 50%,68% 25%,82% 60%,92% 35%,100% 55%,100% 100%)}
@@ -61,9 +61,9 @@
 .pass:hover .photo{border-color:var(--blue)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .photo svg{width:38%;opacity:.55}
-.photo small{position:absolute;bottom:12px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-dark);background:#fff;padding:3px 9px;border-radius:999px}
+.photo small{font-family:var(--body-flat);position:absolute;bottom:12px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-dark);background:#fff;padding:3px 9px;border-radius:999px}
 .pass-body{padding:16px 18px 6px}
-.pass-body .role{display:inline-block;font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c1,#1578BE)}
+.pass-body .role{display:inline-block;font-family:var(--head-flat);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c1,#1578BE)}
 .pass-body h4{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.15rem;font-weight:600;margin-top:8px}
 .p-in{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;color:#0A66C2;background:#EAF2FB;transition:transform .3s var(--ease),background .3s,color .3s}
 .p-in svg{width:16px;height:16px}

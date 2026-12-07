@@ -5,7 +5,7 @@
 .nhead{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.14)}
 .nhead strong{font-family:var(--head);font-size:1.15rem;font-weight:600;display:block}
 .nhead small{font-size:.82rem;color:rgba(255,255,255,.7)}
-.nhead .since{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(127,209,255,.15);color:var(--ice);white-space:nowrap}
+.nhead .since{font-family:var(--head-flat);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(127,209,255,.15);color:var(--ice);white-space:nowrap}
 .netstats{position:relative;display:grid;grid-template-columns:1fr 1fr}
 .netstats>div{padding:24px 6px 22px;display:flex;gap:14px;align-items:flex-start}
 .netstats>div:nth-child(odd){padding-right:20px;border-right:1px solid rgba(255,255,255,.14)}

@@ -6,7 +6,7 @@
 .cfacts{display:grid;grid-template-columns:1fr;min-width:0;border-top:1px solid rgba(21,120,190,.25)}
 .cf{display:grid;grid-template-columns:130px minmax(0,1fr);column-gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(21,120,190,.25)}
 .cf>*:not(b){grid-column:2}
-.cf>b{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--head);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:0;grid-row:1 / span 3}
+.cf>b{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--head-flat);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:0;grid-row:1 / span 3}
 .cf>b .hb-live{letter-spacing:0;text-transform:none;margin-left:0}
 .cf p{font-family:var(--head);font-size:1.15rem;font-weight:500;line-height:1.4;color:var(--ink)}
 .cf small{display:block;margin-top:8px;font-size:.86rem;color:var(--ink-soft)}

@@ -38,7 +38,7 @@
 .cl-str path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .cl-str circle{fill:#fff}
 .cl-board{position:absolute;left:0;top:26px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:11px 22px 11px 12px;border-radius:14px;background:var(--red);color:#fff;border:3px solid #fff;box-shadow:0 8px 0 -2px rgba(4,30,52,.25);white-space:nowrap}
-.cl-board b{font-family:var(--head);font-weight:800;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
+.cl-board b{font-family:var(--head-flat);font-weight:800;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
 .cl-lock{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--red)}
 .cl-lock svg{width:17px;height:17px}
 .cl-note{position:relative;padding:104px 0 6px;text-align:center;color:#fff}
@@ -52,7 +52,7 @@
 .j-head .lead{margin-bottom:0}
 .j-status{min-width:0;padding-top:7px}
 .j-status .closed{margin-top:8px;max-width:none}
-.j-lbl{display:block;font-family:var(--head);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
+.j-lbl{display:block;font-family:var(--head-flat);font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ice);margin-bottom:6px}
 .j-block{margin-top:64px;padding-top:26px;border-top:1px solid rgba(255,255,255,.25)}
 .j-block .jgrid{margin-top:22px}
 .j-two{display:grid;grid-template-columns:1fr 1fr;gap:56px}

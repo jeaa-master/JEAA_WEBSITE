@@ -16,6 +16,8 @@
   --radius:18px;
   --head:'Anybody',system-ui,sans-serif;
   --body:'Montserrat',system-ui,sans-serif;
+  --head-flat:'Anybody Flat',system-ui,sans-serif;
+  --body-flat:'Montserrat Flat',system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,7 +29,7 @@ img,svg{display:block}
 .wrap{width:min(1180px,92vw);margin:0 auto}
 :root{--sp:120px;--ph:clamp(32px,5.5vw,80px)}
 section{position:relative;padding:var(--sp) 0 calc(var(--sp) + var(--ph))}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--head);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--head-flat);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
 .h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;max-width:18ch}
 .lead{font-size:1.15rem;color:var(--ink-soft);max-width:60ch;margin-top:18px}

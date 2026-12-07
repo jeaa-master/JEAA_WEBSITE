@@ -1,7 +1,7 @@
 /* FOOTER */
 footer{background:var(--bg);color:rgba(255,255,255,.82);padding:0 0 36px;position:relative}
 .fgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:40px;padding:64px 0 44px}
-.fgrid h5{font-family:var(--head);color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.fgrid h5{font-family:var(--head-flat);color:#fff;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
 .fgrid a{display:flex;align-items:center;gap:10px;font-size:.95rem;margin-bottom:10px;opacity:.8;transition:.3s}
 .fgrid a:hover{opacity:1;color:var(--ice);transform:translateX(3px)}
 .fbrand .logo svg{height:52px}

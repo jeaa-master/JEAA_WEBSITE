@@ -19,7 +19,7 @@
 .stat{position:relative;padding:28px 28px 64px;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:0 24px 50px -38px rgba(8,60,99,.55);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s,opacity .9s var(--ease)}
 .stat:hover{box-shadow:0 34px 60px -34px rgba(8,60,99,.55);border-color:rgba(21,120,190,.3)}
 .stat .top{display:flex;justify-content:space-between;align-items:flex-start}
-.stat .lbl{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);text-align:right;max-width:12ch;line-height:1.35}
+.stat .lbl{font-family:var(--head-flat);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);text-align:right;max-width:12ch;line-height:1.35}
 .stat b{font-family:var(--head);font-size:clamp(3rem,5.4vw,4.4rem);display:block;line-height:1;font-weight:700;margin-top:26px;letter-spacing:-.03em;background:linear-gradient(135deg,var(--blue-deep),var(--blue) 55%,var(--blue-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .stat .sub{display:block;color:var(--ink-soft);margin-top:10px;font-size:.95rem}
 .stat .langs{display:flex;gap:6px;margin-top:12px}
@@ -41,7 +41,7 @@
 .sx-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sx .lbl{text-align:left;max-width:none;color:var(--blue)}
 .sx b{margin-top:14px}
-.tagq{font-family:var(--head);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--blue-pale);color:var(--blue-dark)}
+.tagq{font-family:var(--head-flat);font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--blue-pale);color:var(--blue-dark)}
 /* profilo */
 .prof{display:block;width:calc(100% + 52px);height:160px;margin:auto -26px -24px;overflow:visible}
 .prof .pa{fill:url(#profG);opacity:0;transition:opacity 1s .9s}

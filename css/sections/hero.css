@@ -7,7 +7,7 @@
 @keyframes shine{0%{left:-80px}22%,100%{left:120%}}
 .official .odiv{width:1px;align-self:stretch;background:rgba(255,255,255,.32)}
 .official .otxt{display:flex;flex-direction:column;line-height:1.25}
-.official small{font-family:var(--head);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
+.official small{font-family:var(--head-flat);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
 .official strong{font-family:var(--head);font-size:1rem;font-weight:600}
 .official .seal{width:26px;height:26px;flex:none;color:var(--ice)}
 .title{font-size:clamp(2.5rem,min(7vw,11vh),6rem);font-weight:700;letter-spacing:-.03em;line-height:1}
@@ -26,7 +26,7 @@
 .fog{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(150,186,216,.55),rgba(214,232,246,.88))}
 .gust{position:absolute;z-index:8;left:0;width:75vw;height:40vh;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),transparent);filter:blur(34px);opacity:0;pointer-events:none}
 .gust.g1{top:4%}.gust.g2{top:38%}.gust.g3{top:60%}
-.hero-foot{position:absolute;left:0;right:0;bottom:calc(var(--gnd)/2 - 2px);z-index:6;color:var(--blue-dark);font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.hero-foot{position:absolute;left:0;right:0;bottom:calc(var(--gnd)/2 - 2px);z-index:6;color:var(--blue-dark);font-family:var(--head-flat);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .hero-foot .wrap{display:flex;justify-content:space-between;align-items:center}
 .hof{display:flex;align-items:center;gap:12px}
 .hof img{height:40px;width:auto}
