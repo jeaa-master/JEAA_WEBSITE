@@ -1,7 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "jeaa-website",
-  "compatibility_date": "2026-12-19",
-  // Static site, no build step: serve repo root
-  "pages_build_output_dir": "."
+  "compatibility_date": "2026-12-01",
+  // Static site, no build step: serve repo root as Worker static assets
+  "assets": {
+    "directory": "."
+  }
 }
