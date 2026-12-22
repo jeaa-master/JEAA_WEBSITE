@@ -21,6 +21,8 @@ git switch jeaa-new-website
 
 Il sito è statico: apri `index.html` nel browser. Nessun build step.
 
+Le pagine `/newsletter` arrivano da un altro Worker (repo `riclentini/jeaa-newsletter`): `worker.js` inoltra solo quelle. Aprendo il file in locale, il link Newsletter del menu non funziona.
+
 ## Struttura
 
 ```
@@ -37,7 +39,7 @@ js/
   data/                     contenuti: catalogo servizi, traduzioni it/de/en
   hero/                     neve e sciatori della scena iniziale
   sections/                 servizi, catalogo, team, partner, orari
-  scroll.js, reveal.js, i18n.js, effects.js
+  scroll.js, reveal.js, i18n.js, effects.js, newsletter-link.js
 assets/
   fonts/                    font self-hosted
   images/logos/             loghi (unibz, JE, partner)

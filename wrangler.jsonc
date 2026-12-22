@@ -2,8 +2,13 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "jeaa-website",
   "compatibility_date": "2026-12-01",
-  // Static site, no build step: serve repo root as Worker static assets
+  // Static site, no build step: serve repo root as Worker static assets.
+  // worker.js only forwards /newsletter to the newsletter Worker.
+  "main": "worker.js",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/newsletter", "/newsletter/*"]
+  },
+  "services": [{ "binding": "NEWSLETTER", "service": "jeaa-newsletter" }]
 }
