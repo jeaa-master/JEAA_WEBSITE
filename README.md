@@ -21,25 +21,28 @@ git switch jeaa-new-website
 
 Il sito è statico: apri `index.html` nel browser. Nessun build step.
 
-Le pagine `/newsletter` arrivano da un altro Worker (repo `riclentini/jeaa-newsletter`): `worker.js` inoltra solo quelle. Aprendo il file in locale, il link Newsletter del menu non funziona.
+Le pagine `/newsletter` arrivano da un altro Worker (repo `riclentini/jeaa-newsletter`): `worker.js` inoltra solo quelle. Il menu ora porta alla pagina `news.html` (archivio newsletter); l'iscrizione è nella sezione `#newsletter` della home (id `newsletter-form`, `newsletter-email`, `newsletter-consent` per lo script).
 
 ## Struttura
 
 ```
 index.html                  solo markup (HTML + SVG della scena)
+news.html                   archivio newsletter (stesso tema, senza intro e sciatori)
 css/
   base/                     font, variabili, reset, bottoni, utility
   layout/                   nav, footer, responsive (media query)
   sections/                 uno stile per sezione (hero, what, services, ...)
   theme/bands.css           colori delle bande e override per sezioni scure
   components/               pop-up catalogo servizi
+  pages/                    stili delle pagine secondarie (news)
 js/
   boot.js                   prepara l'intro (caricato subito dopo <body>)
   core.js                   namespace JEAA + helper ($, $$, esc)
   data/                     contenuti: catalogo servizi, traduzioni it/de/en
   hero/                     neve e sciatori della scena iniziale
   sections/                 servizi, catalogo, team, partner, orari
-  scroll.js, reveal.js, i18n.js, effects.js, newsletter-link.js
+  scroll.js, reveal.js, i18n.js, effects.js
+  news-page.js              nav e menu mobile della pagina News
 assets/
   fonts/                    font self-hosted
   images/logos/             loghi (unibz, JE, partner)

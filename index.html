@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/sections/team.css">
 <link rel="stylesheet" href="css/sections/join.css">
 <link rel="stylesheet" href="css/sections/contact.css">
+<link rel="stylesheet" href="css/sections/newsletter.css">
 <link rel="stylesheet" href="css/layout/footer.css">
 <link rel="stylesheet" href="css/theme/bands.css">
 <link rel="stylesheet" href="css/layout/responsive.css">
@@ -87,7 +88,7 @@
       <a href="#services">Servizi</a>
       <a href="#team">Team</a>
       <a href="#join">Entra in JEAA</a>
-      <a href="/newsletter/it" id="nlLink">Newsletter</a>
+      <a href="news.html">News</a>
       <a href="#contact" class="btn btn-primary">Contattaci</a>
     </div>
     <div class="lang" id="lang" role="group" aria-label="Lingua / Sprache / Language">
@@ -381,6 +382,36 @@
   </div>
 </section>
 
+<!-- NEWSLETTER -->
+<section class="band" id="newsletter" style="--bg:#DCEBF8">
+  <div class="peaks" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="currentColor" d="M0 90V62l70-22 60 14 90-38 70 26 110-34 80 30 60-14 100 34 90-44 80 28 120-36 90 30 70-16 110 38 80-24 90 22 70-10V90z"/></svg></div>
+  <div class="wrap grid nlgrid">
+    <div>
+      <div class="eyebrow rv">Newsletter</div>
+      <h2 class="h2 rv d1">Le novità di JEAA, direttamente nella tua inbox.</h2>
+      <p class="lead rv d2">Progetti conclusi, eventi, candidature aperte e storie dal team. Poche email, solo quando abbiamo qualcosa da raccontare.</p>
+    </div>
+    <div class="nl-card rv d2">
+      <!-- id usati dallo script di iscrizione: non rinominarli -->
+      <form id="newsletter-form">
+        <label class="nl-lbl" for="newsletter-email">La tua email</label>
+        <div class="nl-row">
+          <input class="nl-input" type="email" id="newsletter-email" name="email" placeholder="nome@email.com" autocomplete="email" required>
+          <button type="submit" class="btn btn-primary">Iscriviti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <label class="nl-consent">
+          <input type="checkbox" id="newsletter-consent" name="consent" required>
+          <span><span>Acconsento a ricevere la newsletter di JEAA. Dettagli nella</span> <!-- TODO: link alla privacy policy --><a href="#">privacy policy</a>.</span>
+        </label>
+      </form>
+      <div class="nl-past">
+        <p>Vuoi leggere le news passate?</p>
+        <a href="news.html" class="btn btn-line">Vai alle News <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTATTI -->
 <section class="band" id="contact" style="--bg:#EAF3FB">
   <div class="peaks flip" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="currentColor" d="M0 90V62l70-22 60 14 90-38 70 26 110-34 80 30 60-14 100 34 90-44 80 28 120-36 90 30 70-16 110 38 80-24 90 22 70-10V90z"/></svg></div>
@@ -438,7 +469,6 @@
 <script src="js/reveal.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/sections/hours.js"></script>
-<script src="js/newsletter-link.js"></script>
 <script src="js/effects.js"></script>
 </body>
 </html>
