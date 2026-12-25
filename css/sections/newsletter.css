@@ -11,6 +11,8 @@
 .nl-consent input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--blue);cursor:pointer}
 .nl-consent a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .nl-consent a:hover{color:var(--orange)}
+.nl-status p{margin-top:18px;padding:12px 16px;border-radius:12px;background:var(--blue-mist);font-size:.92rem;font-weight:600;line-height:1.5;color:var(--ink)}
+.nl-status p:not([data-nl="ok"]){background:#FFF1E2}
 .nl-past{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .nl-past p{font-family:var(--head);font-size:1.05rem;font-weight:600;color:var(--ink)}
 .btn-line{border-color:var(--blue);color:var(--blue);background:none;padding:11px 20px;font-size:.9rem}

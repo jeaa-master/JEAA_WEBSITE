@@ -21,7 +21,7 @@ git switch jeaa-new-website
 
 Il sito è statico: apri `index.html` nel browser. Nessun build step.
 
-Le pagine `/newsletter` arrivano da un altro Worker (repo `riclentini/jeaa-newsletter`): `worker.js` inoltra solo quelle. Il menu ora porta alla pagina `news.html` (archivio newsletter); l'iscrizione è nella sezione `#newsletter` della home (id `newsletter-form`, `newsletter-email`, `newsletter-consent` per lo script).
+Le pagine `/newsletter` arrivano da un altro Worker (repo `riclentini/jeaa-newsletter`): `worker.js` inoltra solo quelle. Il menu ora porta alla pagina `news.html` (archivio newsletter); l'iscrizione è nella sezione `#newsletter` della home (`js/sections/newsletter.js`), che manda la richiesta a `/newsletter/subscribe`. Aprendo il file in locale l'iscrizione non funziona: per provarla usa `npm run dev:site` nel repo della newsletter.
 
 ## Struttura
 
@@ -40,7 +40,7 @@ js/
   core.js                   namespace JEAA + helper ($, $$, esc)
   data/                     contenuti: catalogo servizi, traduzioni it/de/en
   hero/                     neve e sciatori della scena iniziale
-  sections/                 servizi, catalogo, team, partner, orari
+  sections/                 servizi, catalogo, team, partner, orari, iscrizione newsletter
   scroll.js, reveal.js, i18n.js, effects.js
   news-page.js              nav e menu mobile della pagina News
 assets/
