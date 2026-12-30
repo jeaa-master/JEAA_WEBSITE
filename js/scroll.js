@@ -7,7 +7,7 @@ var hero=$('#top');
 var nav=$('#nav'),far=$('#L-far'),mid=$('#L-mid'),inner=$('#heroInner'),mx=0,tick=false;
 var piste=$('#piste'),psvg=$('#pisteSvg'),ptrack=$('#pisteTrack'),ptrail=$('#pisteTrail'),psk=$('#pisteSkier'),pflip=$('#pisteFlip'),pflag=$('#pisteFlag'),PL=0,PSC=1,pdir=1,
     darks=[hero,$('.services'),$('.join'),$('footer'),$('#about'),$('#network')];
-function buildPiste(){var w=piste.clientWidth,h=piste.clientHeight;if(!w||!h)return;
+function buildPiste(){var w=piste.clientWidth,h=piste.clientHeight;if(!w||!h){PL=0;return;} /* nascosta su telefono */
   psvg.setAttribute('viewBox','0 0 '+w+' '+h);
   var A=w*.16,cx=w/2,top=46,bot=h-40,turns=Math.max(3,Math.round(h/170)),d='';
   for(var y=top;y<=bot;y+=4){var t=(y-top)/(bot-top);d+=(y===top?'M':'L')+(cx+A*Math.sin(t*turns*Math.PI)).toFixed(1)+' '+y;}

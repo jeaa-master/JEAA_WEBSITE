@@ -19,10 +19,8 @@
   :root{--sp:72px}
   .triplet,.sgrid,.jgrid,.numbers{grid-template-columns:1fr}
   .nr{gap:10px}.lang{z-index:60}.lang button{width:34px;height:30px;font-size:.74rem}.lang-pill{width:34px;height:30px}
-  .wrap{width:auto;margin:0 30px 0 16px}
-  .piste{width:24px;right:12px;top:84px}
-  #pisteTrack{display:none}
-  #pisteTrail{stroke-width:2}
+  .wrap{width:auto;margin:0 16px}
+  .piste{display:none}
   .scene svg{transform:translateX(-22%)}
   .hero-foot .co{display:none}
   .hof img{height:34px}
