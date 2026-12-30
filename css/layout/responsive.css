@@ -27,7 +27,7 @@
   #L-front>g[fill="#0E5A91"]{display:none}
   .affil{grid-template-columns:84px 1fr}.affil .tile img{height:40px}.affil.je .tile img{height:36px}.affil .body{padding:16px 18px}
   .tgrid{gap:14px}.hb-live em{margin-left:0;width:100%}.pass-top{padding:12px 12px 28px}.pass-top .yr{font-size:.6rem;letter-spacing:.08em}.photo{margin:-12px 10px 0}.photo small{display:none}
-  .pass-body{padding:12px 12px 4px}.pass-body .role{font-size:.62rem}.pass-body h4 .ph{font-size:.85rem;padding:2px 6px}.pass-foot{padding:10px 12px 12px}.pass-foot span{font-size:.65rem}
+  .pass-body{padding:12px 12px 4px}.pass-body .role{font-size:.62rem}.pass-body h4{font-size:.86rem;gap:5px}.pass-body h4 .ph{font-size:.8rem;padding:2px 6px}.p-in{width:22px;height:22px}.pass-foot{padding:10px 12px 12px}.pass-foot span{font-size:.65rem}
   .kpis{gap:8px}.kpi{padding:12px 12px 12px 15px}.kpi b{font-size:1.5rem}.kpi span{font-size:.74rem}
   .tf-card,.tflag:last-of-type .tf-card{left:0!important;right:auto!important;bottom:60px!important;transform:translateX(-50%);animation:wave2 3.4s ease-in-out infinite!important;transform-origin:50% 100%!important;border-radius:12px!important;text-align:center;padding:8px 12px!important}.tf-card::before{display:none}
   .tp-moon,.tf-l{display:none}.tflag:last-of-type .tf-card{left:2px;right:auto;transform-origin:0 50%;border-radius:4px 12px 12px 4px;padding:8px 10px 8px 12px}.tflag:last-of-type .tf-card::before{left:0;right:auto}
