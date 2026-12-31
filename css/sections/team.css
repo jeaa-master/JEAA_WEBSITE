@@ -70,7 +70,8 @@
 .pass-body h4 .ph{font-size:.9rem;padding:2px 8px}
 .p-in{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;color:#0A66C2;background:#EAF2FB;transition:transform .3s var(--ease),background .3s,color .3s}
 .p-in svg{width:16px;height:16px}
-.p-in:hover{background:#0A66C2;color:#fff;transform:translateY(-2px)}
+.p-in:not(.off):hover{background:#0A66C2;color:#fff;transform:translateY(-2px)}
+.p-in.off{color:#9AA8B5;background:#EEF1F4}
 .pass-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px 16px;margin-top:10px;border-top:1.5px dashed var(--line)}
 .pass-foot svg{height:24px;width:auto;flex:1;max-width:120px}
 .pass-foot span{font-family:var(--head);font-size:.75rem;font-weight:600;color:var(--ink-soft);letter-spacing:.08em}
