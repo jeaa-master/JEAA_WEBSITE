@@ -45,6 +45,7 @@
 .live i{width:8px;height:8px;border-radius:50%;background:#5BE38B;box-shadow:0 0 0 0 rgba(91,227,139,.6);animation:livep 2s infinite}
 @keyframes livep{70%{box-shadow:0 0 0 8px rgba(91,227,139,0)}100%{box-shadow:0 0 0 0 rgba(91,227,139,0)}}
 .tgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);margin-top:64px;position:relative;align-items:stretch}
+@media (min-width:981px){.pass:last-child:nth-child(5n+1){grid-column:3}}
 .pass{display:flex;flex-direction:column}.pass-foot{margin-top:auto!important}.pass-body{flex:0 0 auto}
 .pass{position:relative;border-radius:22px;background:#fff;box-shadow:0 30px 50px -34px rgba(8,60,99,.55),0 0 0 1px rgba(8,60,99,.08);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .9s var(--ease);transform-origin:50% 0}
 .pass:hover{box-shadow:0 40px 70px -34px rgba(8,60,99,.6),0 0 0 1px rgba(21,120,190,.35)}
