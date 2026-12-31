@@ -10,11 +10,11 @@ var board=[
   {role:'Treasurer',name:'Felix Engele',img:'felix-engele',li:'felix-engele-99a107455'},
   {role:'International Manager',name:'Alessia Orlandi',img:'alessia-orlandi',li:'alessia-orlandi-8198b136a'},
   {role:'IT & AI Manager',name:'Filippo Zanasi',img:'filippo-zanasi',li:'filippo-zanasi-171373265'},
-  {role:'Vice Area Manager IT & AI',name:'Riccardo Lentini',li:'riccardolentini'},
+  {role:'IT & AI Vice Manager',name:'Riccardo Lentini',li:'riccardolentini'},
   {role:'Marketing Manager',name:'Adele Bracalente',img:'adele-bracalente',li:'adele-bracalente-50a3b8442'},
   {role:'Art Director',name:'Sonja Tessaro'},
-  {role:'Business Area Manager',name:'Victoria Claas'},
-  {role:'HR & Audit Area Manager',name:'Marzia de Salvo',li:'marzia-de-salvo'}
+  {role:'Business Manager',name:'Victoria Claas'},
+  {role:'HR & Audit Manager',name:'Marzia de Salvo',li:'marzia-de-salvo'}
 ],th='',rot=[-2,1.5,-1,2,1.5,-2,1,-1.5];
 var IN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm1.6 7.4V18h2.7v-7.6H6.6zM8 6.1a1.55 1.55 0 100 3.1 1.55 1.55 0 000-3.1zM11 10.4V18h2.7v-4.1c0-1.1.4-1.9 1.5-1.9 1 0 1.3.8 1.3 1.9V18h2.7v-4.7c0-2.3-1.2-3.2-2.9-3.2-1.3 0-2.1.6-2.6 1.3v-1H11z"/></svg>';
 function bars(seed){var x=0,o='',r=seed*9301+49297;while(x<118){r=(r*9301+49297)%233280;var w=1+Math.floor(r/233280*4);o+='<rect x="'+x+'" width="'+w+'" height="24"/>';x+=w+1+((r>>3)%3);}return '<svg viewBox="0 0 120 24" preserveAspectRatio="none" fill="#0F1B26">'+o+'</svg>';}
